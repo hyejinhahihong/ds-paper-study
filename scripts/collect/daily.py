@@ -198,7 +198,10 @@ def main():
         **log,
         "hf": {d: [{"id": r["arxiv_id"], "upvotes": r["upvotes"] or 0, "rank": r["rank_in_day"], "comments": r["num_comments"]}
                    for r in rows] for d, rows in sorted(lists.items())},
-        "stars": {k: {x: v[x] for x in ("new_7d", "days", "source", "stars_now")} for k, v in sorted(stars.items())},
+        # 일별 값은 계보 레포와 7일 증가 50개 이상인 레포만 남긴다 (파일 크기)
+        "stars": {k: {x: v[x] for x in (("new_7d", "days", "source", "stars_now") if v["source"] == "watch" or v["new_7d"] >= 50
+                                        else ("new_7d", "source")) if v[x] is not None}
+                  for k, v in sorted(stars.items())},
         "new_events": len(events),
     }
     out = ROOT / "data/daily" / f"{day.isoformat()}.json"

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Fusion Transformer(TFT) · DS Paper Study</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div><a href="../">DS Paper Study</a><span>학습 노트</span></div></header>
+<main class="note-page">
+<h1>Temporal Fusion Transformer(TFT)</h1>
+<p class="meta"><span class="tag">시계열</span>기반 논문 · <a href="../weekly/2026-12-28.html">2026년 12월 28일 호</a></p>
+
+<ul class="summary">
+<li>여러 미래 시점을 분위수로 한 번에 예측하는 시계열 모델입니다.</li>
+<li>고정변수, 알려진 미래 변수, 관측된 과거 변수를 구분해 받고, 시점마다 쓸 변수를 스스로 고릅니다.</li>
+<li>비슷한 시계열이 많고 프로모션 일정처럼 미리 아는 변수가 있을 때 검토할 만합니다.</li>
+</ul>
+
+<p>TFT는 2019년 옥스퍼드대와 Google Cloud AI 연구진이 발표한 다중 시점 예측(multi-horizon forecasting) 모델입니다. 여러 미래 시점을 한 번에 예측하고, 변수 중요도와 attention weight로 예측 근거를 해석할 수 있게 설계했습니다.</p>
+<p>원문은 <a href="https://arxiv.org/pdf/1912.09363">arXiv PDF</a>로 읽을 수 있고, 정식본은 <a href="http://www.sciencedirect.com/science/article/pii/S0169207021000637">International Journal of Forecasting</a>에 실렸습니다. 처음이라면 저자들이 쓴 <a href="https://www.research.google/blog/interpretable-deep-learning-for-time-series-forecasting/">Google Research 블로그</a>부터 보는 편이 쉽습니다.</p>
+
+<h2>논문이 나온 배경</h2>
+<p>실제 시계열 예측에는 성격이 다른 입력이 섞여 있습니다. 시간에 따라 변하지 않는 변수, 미래 값을 미리 아는 변수, 과거에만 관측되는 변수입니다. 기존 딥러닝 모델 중에는 모든 외생변수(exogenous variables)의 미래 값을 안다고 가정하거나 고정변수를 무시하는 것이 많았습니다. 대부분 블랙박스 모델이라 예측 근거를 설명하기도 어려웠습니다. TFT는 입력 유형마다 처리 경로를 따로 두고, 해석 가능한 구조를 모델 안에 넣어 두 문제를 함께 다룹니다.</p>
+
+<h2>선행 개념</h2>
+<div class="scroll"><table>
+<tr><th>개념</th><th>정의</th><th>이 논문에서 쓰이는 곳</th></tr>
+<tr><td>다중 시점 예측<br>(multi-horizon forecasting)</td><td>여러 미래 시점의 값을 한 번에 예측하는 문제</td><td>논문이 푸는 문제</td></tr>
+<tr><td>LSTM</td><td>Cell state와 gate로 순차 데이터의 정보를 유지하고 갱신하는 순환 신경망</td><td>② LSTM Encoder-Decoder</td></tr>
+<tr><td>Attention</td><td>Query와 key의 유사도로 가중치를 구해 value를 가중합하는 연산</td><td>④ Interpretable Multi-head Attention</td></tr>
+<tr><td>Residual connection</td><td>층의 입력을 출력에 더해 학습을 안정시키는 연결</td><td>⑤ Gated Residual Network</td></tr>
+<tr><td>분위수(quantile)</td><td>값이 그 이하일 확률이 q인 지점. P90이면 q = 0.9</td><td>⑥ Quantile Forecast</td></tr>
+</table></div>
+<p>LSTM과 attention의 계산 과정은 ②와 ④의 접힌 설명에 숫자 예시와 함께 있습니다.</p>
+
+<h2>입력 변수의 유형</h2>
+<figure><div class="scroll"><svg viewBox="0 0 760 290" role="img" aria-label="TFT 입력 변수의 네 가지 유형" font-size="13"><text x="360" y="34" text-anchor="middle" font-size="11.5" fill="var(--quiet)">과거 k 시점 (look-back window)</text><text x="636" y="34" text-anchor="middle" font-size="11.5" fill="var(--quiet)">미래 τ_max 시점 (horizon)</text><line x1="528" x2="528" y1="92" y2="254" stroke="var(--quiet)" stroke-dasharray="3 3"/><text x="24" y="63" font-weight="600" fill="var(--ink)">고정변수</text><text x="24" y="80" font-size="11.5" fill="var(--quiet)">static covariates</text><rect x="192" y="46" width="544" height="40" rx="6" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.25"/><text x="464" y="71" text-anchor="middle" font-size="12.5" fill="var(--ink)">시간에 따라 변하지 않음 (예: 매장 크기, 상품 분류)</text><text x="24" y="115" font-weight="600" fill="var(--ink)">알려진 미래 변수</text><text x="24" y="132" font-size="11.5" fill="var(--quiet)">known future inputs</text><rect x="192" y="98" width="328" height="40" rx="6" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.25"/><rect x="536" y="98" width="200" height="40" rx="6" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.25"/><text x="356" y="123" text-anchor="middle" font-size="12.5" fill="var(--ink)">과거 값 입력 (예: 요일, 프로모션)</text><text x="636" y="123" text-anchor="middle" font-size="12.5" fill="var(--ink)">미래 값도 입력</text><text x="24" y="167" font-weight="600" fill="var(--ink)">관측된 과거 변수</text><text x="24" y="184" font-size="11.5" fill="var(--quiet)">observed past inputs</text><rect x="192" y="150" width="328" height="40" rx="6" fill="var(--wash)" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><rect x="536" y="150" width="200" height="40" rx="6" fill="none" stroke="var(--quiet)" stroke-width="1.25" stroke-dasharray="4 3"/><text x="356" y="175" text-anchor="middle" font-size="12.5" fill="var(--ink)">과거 값만 입력 (예: 방문자 수, 실측 기온)</text><text x="636" y="175" text-anchor="middle" font-size="12.5" fill="var(--quiet)">입력 불가</text><text x="24" y="219" font-weight="600" fill="var(--ink)">타깃</text><text x="24" y="236" font-size="11.5" fill="var(--quiet)">target</text><rect x="192" y="202" width="328" height="40" rx="6" fill="var(--wash)" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><rect x="536" y="202" width="200" height="40" rx="6" fill="none" stroke="var(--quiet)" stroke-width="1.25" stroke-dasharray="4 3"/><text x="356" y="227" text-anchor="middle" font-size="12.5" fill="var(--ink)">과거 값 입력 (예: 매출)</text><text x="636" y="227" text-anchor="middle" font-size="12.5" fill="var(--quiet)">예측 대상</text></svg></div><figcaption>TFT 입력 변수의 유형 · 과거와 미래 구간</figcaption></figure>
+<p>유형은 두 가지 기준으로 나눕니다. 시간에 따라 변하는지, 예측 시점에 미래 값을 알고 있는지입니다.</p>
+<ul>
+<li><b>고정변수(static covariates):</b> 시계열마다 하나의 값을 갖습니다. 패키지에 따라 static variables, static features라고도 부릅니다.</li>
+<li><b>알려진 미래 변수(known future inputs):</b> 시간에 따라 변하지만 미래 값을 미리 압니다. 과거와 미래 구간에 모두 넣습니다.</li>
+<li><b>관측된 과거 변수(observed past inputs):</b> 지나야 관측되는 값이라 과거 구간에만 넣습니다.</li>
+<li><b>타깃(target):</b> 예측 대상이며, 과거 값은 입력으로도 씁니다.</li>
+</ul>
+<p>관측된 과거 변수의 미래 값을 학습에 넣으면 정보 누수(data leakage)가 생깁니다. 검증 성능은 높게 나오지만 운영 환경에서는 그 값을 구할 수 없습니다. 예를 들어 실측 기온은 관측된 과거 변수이고 기온 예보는 알려진 미래 변수입니다. 예보를 쓰려면 학습 데이터에도 실측값 대신 당시의 예보값을 넣어야 합니다. (원문 <a href="https://arxiv.org/pdf/1912.09363#page=2">그림 1</a>)</p>
+
+<h2>모델 구조</h2>
+<p>과거 k 시점(look-back window)을 입력받아 미래 τ_max 시점(forecast horizon)을 예측합니다. 모든 변수는 먼저 d_model 차원의 임베딩 벡터로 바꿉니다. 아래 그림은 원문 <a href="https://arxiv.org/pdf/1912.09363#page=6">그림 2</a>의 흐름을 다시 그린 것입니다. 숫자가 필요한 곳에서는 k = 56, τ_max = 14, d_model = 32를 예로 듭니다.</p>
+<figure><div class="scroll"><svg viewBox="0 0 760 680" role="img" aria-label="Temporal Fusion Transformer의 구조" font-size="13"><defs><marker id="tft-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--quiet)"/></marker></defs><text x="352" y="32" text-anchor="middle" font-size="11.5" fill="var(--quiet)">과거 k 시점 (look-back window)</text><text x="640" y="32" text-anchor="middle" font-size="11.5" fill="var(--quiet)">미래 τ_max 시점 (horizon)</text><g fill="none" stroke="var(--quiet)" stroke-width="1.25"><path d="M 352 90 V 122" marker-end="url(#tft-arrow)"/><path d="M 640 90 V 122" marker-end="url(#tft-arrow)"/><path d="M 352 186 V 218" marker-end="url(#tft-arrow)"/><path d="M 640 186 V 218" marker-end="url(#tft-arrow)"/><path d="M 528 250 H 544" marker-end="url(#tft-arrow)"/><path d="M 352 282 V 314" marker-end="url(#tft-arrow)"/><path d="M 640 282 V 314" marker-end="url(#tft-arrow)"/><path d="M 352 378 V 410" marker-end="url(#tft-arrow)"/><path d="M 640 378 V 410" marker-end="url(#tft-arrow)"/><path d="M 640 474 V 506" marker-end="url(#tft-arrow)"/><path d="M 640 570 V 602" marker-end="url(#tft-arrow)"/><path d="M 136 154 H 176" marker-end="url(#tft-arrow)"/><path d="M 80 186 V 250 H 176" marker-end="url(#tft-arrow)"/><path d="M 80 250 V 346 H 176" marker-end="url(#tft-arrow)"/></g><g fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M 736 250 H 750 V 586 H 646" marker-end="url(#tft-arrow)" stroke-dasharray="5 3"/></g><text x="156" y="146" text-anchor="middle" font-size="11.5" fill="var(--quiet)">c_s</text><text x="126" y="242" text-anchor="middle" font-size="11.5" fill="var(--quiet)">c_c, c_h</text><text x="126" y="338" text-anchor="middle" font-size="11.5" fill="var(--quiet)">c_e</text><rect x="176" y="42" width="352" height="48" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="352" y="62" text-anchor="middle" font-weight="600" fill="var(--ink)">Past inputs</text><text x="352" y="80" text-anchor="middle" font-size="11.5" fill="var(--quiet)">타깃, 관측된 과거 변수, 알려진 미래 변수</text><rect x="544" y="42" width="192" height="48" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="640" y="62" text-anchor="middle" font-weight="600" fill="var(--ink)">Known future inputs</text><text x="640" y="80" text-anchor="middle" font-size="11.5" fill="var(--quiet)">알려진 미래 변수</text><rect x="24" y="122" width="112" height="64" rx="8" fill="var(--wash)" stroke="var(--quiet)" stroke-width="1.25"/><text x="80" y="150" text-anchor="middle" font-weight="600" fill="var(--ink)">고정변수</text><text x="80" y="170" text-anchor="middle" font-size="11" fill="var(--quiet)">static covariates</text><rect x="176" y="122" width="352" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="192" y="148" font-weight="600" fill="var(--ink)">① Variable Selection Network</text><text x="192" y="168" font-size="11.5" fill="var(--quiet)">변수별 가중치로 임베딩을 합쳐 시점당 벡터 1개로</text><rect x="544" y="122" width="192" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="560" y="148" font-weight="600" fill="var(--ink)">① Variable Selection</text><text x="560" y="168" font-size="11.5" fill="var(--quiet)">시점당 벡터 1개로</text><rect x="176" y="218" width="352" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="192" y="244" font-weight="600" fill="var(--ink)">② LSTM Encoder</text><text x="192" y="264" font-size="11.5" fill="var(--quiet)">과거 시퀀스의 단기 패턴을 학습한다</text><rect x="544" y="218" width="192" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="560" y="244" font-weight="600" fill="var(--ink)">② LSTM Decoder</text><text x="560" y="264" font-size="11.5" fill="var(--quiet)">Encoder 상태를 이어받는다</text><rect x="176" y="314" width="560" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="192" y="340" font-weight="600" fill="var(--ink)">③ Static Enrichment</text><text x="192" y="360" font-size="11.5" fill="var(--quiet)">모든 시점의 벡터에 고정변수의 context vector를 결합한다</text><rect x="176" y="410" width="560" height="64" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="2"/><text x="192" y="436" font-weight="600" fill="var(--ink)">④ Interpretable Multi-head Attention</text><text x="192" y="456" font-size="11.5" fill="var(--ink)">예측 시점마다 이전 시점들의 attention weight를 계산한다</text><rect x="544" y="506" width="192" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="560" y="532" font-weight="600" fill="var(--ink)">⑤ Position-wise GRN</text><text x="560" y="552" font-size="11.5" fill="var(--quiet)">비선형 변환과 gating</text><rect x="544" y="602" width="192" height="64" rx="8" fill="none" fill-opacity="1" stroke="var(--quiet)" stroke-width="1.25"/><text x="560" y="628" font-weight="600" fill="var(--ink)">⑥ Quantile Forecast</text><text x="560" y="648" font-size="11.5" fill="var(--quiet)">시점별 P10, P50, P90</text><path d="M192 534H224" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/><text x="234" y="538" font-size="11.5" fill="var(--quiet)">Gated skip connection (③~⑤를 건너뜀)</text><text x="192" y="560" font-size="11.5" fill="var(--quiet)">c_s, c_c, c_h, c_e: 고정변수의 context vector</text></svg></div><figcaption>TFT 구조 · 원문 그림 2의 흐름을 다시 그림</figcaption></figure>
+
+<h3 class="step">① Variable Selection Network</h3>
+<p>시점마다 어떤 변수를 얼마나 쓸지 정하는 블록입니다. 각 변수의 임베딩을 GRN(⑤에서 설명)에 통과시키고, softmax로 합이 1인 변수 선택 가중치(variable selection weights)를 구합니다. 이 가중치로 임베딩을 가중합하면 시점마다 d_model 차원 벡터 하나가 남습니다. 고정변수, 과거 입력, 미래 입력에 서로 다른 네트워크를 씁니다.</p>
+<p>가중치는 시점마다 달라지고, 과거와 미래 입력에서는 고정변수의 context vector c_s도 반영합니다. 학습이 끝난 뒤 가중치를 모아 보면 변수 중요도(variable importance)로 해석할 수 있습니다. (식 6~8)</p>
+<p>예: 과거 입력이 매출, 방문자 수, 요일, 프로모션이면 한 시점의 임베딩 4개가 벡터 1개로 줄어듭니다.</p>
+
+<h3 class="step">② LSTM Encoder-Decoder</h3>
+<p>가까운 시점 사이의 단기 패턴을 학습하는 층입니다. 원문에서는 locality enhancement라고 부릅니다. Encoder는 과거 k 시점을, decoder는 미래 τ_max 시점을 순서대로 처리하며 decoder는 encoder의 마지막 상태를 이어받습니다.</p>
+<p>Attention 자체에는 시점의 순서 정보가 없어서 일반 Transformer는 positional encoding을 더합니다. TFT에서는 LSTM이 그 역할을 대신합니다. Encoder의 초기 cell state와 hidden state는 고정변수의 context vector c_c와 c_h로 정합니다. (식 17)</p>
+<details><summary>LSTM의 기본 원리</summary>
+<p>LSTM(Long Short-Term Memory)은 cell state라는 기억을 따로 두고 세 개의 gate로 관리합니다.</p>
+<ul>
+<li><b>Forget gate:</b> 이전 cell state를 얼마나 유지할지 정합니다.</li>
+<li><b>Input gate:</b> 새 정보를 얼마나 추가할지 정합니다.</li>
+<li><b>Output gate:</b> cell state 중 얼마를 hidden state로 내보낼지 정합니다.</li>
+</ul>
+<p>각 gate는 0과 1 사이의 값이며 데이터로 학습합니다. 이전 cell state가 100, 새 후보값이 40, forget gate가 0.9, input gate가 0.5라면 새 cell state는 0.9 × 100 + 0.5 × 40 = 110입니다. 일시적인 변동이 들어와도 이전 상태가 대부분 유지됩니다.</p>
+<p>모든 과거를 고정된 크기의 상태로 압축하기 때문에 먼 시점 하나를 골라 참조하기는 어렵습니다. 이런 장기 의존성(long-term dependency)은 ④의 attention이 맡습니다.</p>
+</details>
+
+<h3 class="step">③ Static Enrichment</h3>
+<p>LSTM을 거친 모든 시점의 벡터에 고정변수의 context vector c_e를 GRN으로 결합합니다. 같은 시계열 패턴이라도 고정변수에 따라 의미가 달라질 수 있어서, attention에 들어가기 전에 이 차이를 반영합니다. 예를 들어 같은 프로모션이라도 매장 규모에 따라 효과가 다를 수 있습니다.</p>
+<p>고정변수를 처리하는 static covariate encoder는 용도가 다른 context vector 네 개를 만듭니다. ①의 변수 선택에 쓰는 c_s, ②의 초기 상태를 정하는 c_c와 c_h, 그리고 이 단계에서 쓰는 c_e입니다.</p>
+
+<h3 class="step">④ Interpretable Multi-head Attention</h3>
+<p>예측 시점마다 이전 시점들과의 관련도를 계산해 장기 의존성을 학습합니다. Attention weight 행렬의 크기는 τ_max × (k + τ_max)이고, 예시에서는 14 × 70입니다. Decoder masking을 적용해 자기보다 뒤에 있는 시점은 참조하지 못합니다.</p>
+<p>일반 multi-head attention은 head마다 value 가중치(W_V)가 달라서 attention weight만으로 시점의 중요도를 비교하기 어렵습니다. TFT는 W_V를 모든 head가 공유하게 하고 head별 attention weight를 평균 냅니다. 그 결과 행렬 하나로 시점별 중요도를 해석할 수 있습니다. 원문의 전력과 교통 데이터에서는 24시간 간격의 계절성이 attention weight에 뚜렷하게 나타났습니다. (식 13~16, <a href="https://arxiv.org/pdf/1912.09363#page=21">그림 4</a>)</p>
+<details><summary>Attention의 기본 원리</summary>
+<p>Attention은 query, key, value 세 벡터로 계산합니다. 예측 시점의 query와 각 시점의 key를 내적해 유사도 점수를 구하고, softmax로 합이 1인 attention weight로 바꿉니다. 이 weight로 value를 가중합한 것이 출력입니다.</p>
+<div class="formula">Attention(Q, K, V) = softmax( QK<sup>⊤</sup> / √d<sub>attn</sub> ) V</div>
+<div class="scroll"><table>
+<tr><th>참조 시점</th><th>유사도 점수</th><th>Attention weight</th><th>Value</th></tr>
+<tr><td>7일 전</td><td>2</td><td>0.67</td><td>200</td></tr>
+<tr><td>1일 전</td><td>1</td><td>0.24</td><td>120</td></tr>
+<tr><td>4일 전</td><td>0</td><td>0.09</td><td>100</td></tr>
+</table></div>
+<p>가중합은 약 171로, 단순 평균 140보다 weight가 가장 큰 7일 전 값에 가깝습니다. 표에서는 value를 숫자 하나로 줄였지만 실제로는 ③의 출력 벡터를 선형 변환한 값입니다.</p>
+</details>
+
+<h3 class="step">⑤ Gated Residual Network와 skip connection</h3>
+<p>GRN(Gated Residual Network)은 TFT 곳곳에 쓰이는 기본 블록입니다. 비선형 변환의 출력을 GLU(Gated Linear Unit)로 조절한 뒤 입력을 더하는 residual connection 구조입니다. c는 고정변수의 context vector이며 없을 수도 있습니다.</p>
+<div class="formula">GRN(a, c) = LayerNorm( a + GLU(η<sub>1</sub>) ),&nbsp;&nbsp; η<sub>1</sub> = W<sub>1</sub> ELU( W<sub>2</sub>a + W<sub>3</sub>c + b<sub>2</sub> ) + b<sub>1</sub></div>
+<p>GLU의 gate가 0에 가까우면 비선형 변환이 꺼지고 입력 a가 거의 그대로 전달됩니다. 데이터가 작거나 노이즈가 많을 때 모델의 복잡도를 낮추는 장치입니다. 그림의 점선도 같은 gating을 쓰는 skip connection으로, ③~⑤의 기여가 작으면 LSTM의 출력을 그대로 넘깁니다. (식 2~5)</p>
+
+<h3 class="step">⑥ Quantile Forecast</h3>
+<p>시점마다 P10, P50, P90 분위수(quantile)를 예측해 예측 구간(prediction interval)을 만듭니다. τ_max가 14이면 출력은 14 × 3입니다. 학습에는 분위수 손실(quantile loss, pinball loss)을 씁니다.</p>
+<div class="formula">QL(y, ŷ, q) = q · max(y − ŷ, 0) + (1 − q) · max(ŷ − y, 0)</div>
+<p>q = 0.9이면 과소예측(under-prediction)의 손실이 과대예측(over-prediction)의 9배입니다. 그래서 P90 예측은 실제값이 그 아래에 있을 확률이 90%인 지점으로 학습됩니다. 재고 관리처럼 과소예측과 과대예측의 비용이 다른 문제에 쓰기 좋습니다. (식 23~25)</p>
+
+<h2>실험 결과</h2>
+<div class="scroll"><table>
+<tr><th>데이터</th><th>TFT의 P50 손실</th><th>2위 모델</th></tr>
+<tr><td>전력</td><td>0.055</td><td>0.059 (ConvTrans)</td></tr>
+<tr><td>교통</td><td>0.095</td><td>0.105 (Seq2Seq)</td></tr>
+<tr><td>변동성</td><td>0.039</td><td>0.042 (Seq2Seq, MQRNN)</td></tr>
+<tr><td>소매</td><td>0.354</td><td>0.379 (MQRNN)</td></tr>
+</table></div>
+<p>평가 지표는 정규화한 분위수 손실(q-Risk)이며 낮을수록 좋습니다. 2위 모델보다 P50 손실은 평균 7%, P90 손실은 평균 9%쯤 낮았습니다.</p>
+<p>Ablation study(<a href="https://arxiv.org/pdf/1912.09363#page=17">그림 3</a>)에서는 LSTM과 self-attention을 제거했을 때 P90 손실이 평균 6% 넘게 늘어 영향이 가장 컸고, gating layer를 제거했을 때는 1.9% 정도 늘었습니다. 전력 데이터에서는 LSTM을 제거한 쪽이 오히려 나았는데, 일 단위 계절성이 매우 뚜렷한 데이터였습니다.</p>
+<p>비교 조건도 확인해야 합니다. 일부 autoregressive 모델은 알 수 없는 미래 입력을 마지막 관측값으로 채워 불리했을 수 있습니다. 전력 데이터 학습에는 V100 GPU로 6시간쯤 걸렸습니다.</p>
+
+<h2>TFT 이후의 연구</h2>
+<div class="scroll"><table>
+<tr><th>연구</th><th>달라진 점</th></tr>
+<tr><td><a href="https://arxiv.org/abs/2205.13504">LTSF-Linear</a> (2022)</td><td>단층 선형 모델이 기존 장기 시계열 예측(LTSF) Transformer보다 성능이 높다고 보고했습니다. TFT를 직접 겨냥한 논문은 아닙니다</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2303.06053">TSMixer</a> (2023)</td><td>Attention 없이 MLP로 시간 축과 변수 축을 번갈아 섞습니다(mixing). 보조 변수는 계속 활용합니다</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2304.08424">TiDE</a> (2023)</td><td>공변량(covariates)을 다루는 MLP encoder-decoder입니다. 가장 좋은 Transformer보다 5~10배 빠르다고 보고했습니다</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2310.10688">TimesFM</a> (2023)</td><td>사전학습한 foundation model로 새 데이터를 zero-shot 예측합니다</td></tr>
+</table></div>
+<p>입력 유형 구분과 분위수 예측은 지금도 널리 쓰는 방식입니다. 반면 장기 예측에 attention이 꼭 필요하다는 전제는 후속 연구에서 약해졌습니다. 다음 논문으로는 LTSF-Linear를 권합니다. 이 반론을 알고 나면 TiDE와 TSMixer가 MLP로 돌아선 배경이 보입니다.</p>
+
+<h2>적용 가이드</h2>
+<div class="scroll"><table>
+<tr><th>조건</th><th>예시</th><th>권장 접근</th></tr>
+<tr><td>시계열 수가 많고 알려진 미래 변수가 있다</td><td>매장별 2주 수요 예측</td><td>TFT를 후보에 넣고 LightGBM과 비교</td></tr>
+<tr><td>과소예측과 과대예측의 비용이 다르다</td><td>신선식품 발주</td><td>분위수 예측. LightGBM의 quantile objective로도 가능</td></tr>
+<tr><td>시계열 수가 적고 이력이 짧다</td><td>전사 월매출 3년치</td><td>ETS, ARIMA 같은 통계 모델</td></tr>
+<tr><td>베이스라인이 빨리 필요하다</td><td>신규 과제 검토</td><td>LightGBM이나 foundation model의 zero-shot 예측</td></tr>
+</table></div>
+
+<h2>실습</h2>
+<p>처음에는 <a href="https://nixtlaverse.nixtla.io/neuralforecast/models.tft.html.md">NeuralForecast</a>를 권합니다. 변수 유형을 <code>stat_exog_list</code>, <code>futr_exog_list</code>, <code>hist_exog_list</code>로 나눠 받아서 논문의 구분과 바로 맞습니다. 해석 그림까지 따라 해 보려면 <a href="https://pytorch-forecasting.readthedocs.io/en/stable/tutorials/stallion.html">PyTorch Forecasting 튜토리얼</a>이 좋고, 논문 실험을 재현하려면 <a href="https://github.com/google-research/google-research/tree/master/tft">Google 공식 코드</a>를 봅니다. 공식 코드는 오래된 TensorFlow로 짜여 있어 새 과제에 쓰기는 어렵습니다.</p>
+<p>알려진 미래 변수의 효과를 보려고 합성 데이터(synthetic data)로 비교했습니다. 매장 20곳의 일별 매출이며, 매장 크기와 주말, 프로모션으로만 값을 생성했습니다.</p>
+<div class="scroll"><table>
+<tr><th>알려진 미래 변수</th><th>전체 MAE</th><th>프로모션일 MAE</th></tr>
+<tr><td>요일, 프로모션</td><td>4.1</td><td>5.4</td></tr>
+<tr><td>요일</td><td>8.7</td><td>38.1</td></tr>
+</table></div>
+<p>프로모션을 빼면 프로모션일의 MAE가 7배로 커집니다. 변수 중요도는 방문자 수가 0.50으로 가장 높았지만, 매출을 생성할 때 방문자 수는 쓰지 않았습니다. 매장 크기와 주말이 교란변수(confounder)로 작용해 두 값이 상관관계를 보인 것입니다. 변수 중요도를 인과효과로 해석하면 안 되는 이유입니다.</p>
+<details><summary>실습 코드 (pip install neuralforecast)</summary>
+<pre><code>import numpy as np, pandas as pd
+from neuralforecast import NeuralForecast
+from neuralforecast.models import TFT
+from neuralforecast.losses.pytorch import MQLoss
+
+# 1) 매장 20곳, 400일치 가상 매출
+rng = np.random.default_rng(0)
+days = pd.date_range(&quot;2025-01-01&quot;, periods=400)
+rows, stores = [], []
+for i in range(20):
+    big = i % 2
+    promo = (rng.random(400) &lt; 0.15).astype(int)
+    dow = days.dayofweek.values
+    visitors = 100 + 80 * big + 30 * (dow &gt;= 5) + rng.normal(0, 8, 400)
+    sales = 50 + 60 * big + 20 * (dow &gt;= 5) + (25 + 25 * big) * promo + rng.normal(0, 5, 400)
+    rows.append(pd.DataFrame(dict(unique_id=f&quot;store_{i}&quot;, ds=days, y=sales,
+                                  promo=promo, dow=dow, visitors=visitors)))
+    stores.append(dict(unique_id=f&quot;store_{i}&quot;, big_store=big))
+df, static_df = pd.concat(rows), pd.DataFrame(stores)
+
+# 2) 마지막 14일을 시험용으로 분리
+test = df[df.ds &gt; days[-15]]
+train = df[df.ds &lt;= days[-15]]
+
+# 3) 변수 유형별로 지정
+def run(futr):
+    model = TFT(h=14, input_size=56, hidden_size=32, max_steps=300, num_lr_decays=3,
+                stat_exog_list=[&quot;big_store&quot;],   # 고정변수 (static)
+                futr_exog_list=futr,            # 알려진 미래 변수 (known future)
+                hist_exog_list=[&quot;visitors&quot;],    # 관측된 과거 변수 (observed past)
+                loss=MQLoss(quantiles=[0.1, 0.5, 0.9]),
+                scaler_type=&quot;standard&quot;)
+    nf = NeuralForecast(models=[model], freq=&quot;D&quot;)
+    nf.fit(train, static_df=static_df)
+    pred = nf.predict(futr_df=test[[&quot;unique_id&quot;, &quot;ds&quot;, &quot;promo&quot;, &quot;dow&quot;]])
+    return nf, test.merge(pred, on=[&quot;unique_id&quot;, &quot;ds&quot;])
+
+if __name__ == &quot;__main__&quot;:
+    for futr in ([&quot;dow&quot;, &quot;promo&quot;], [&quot;dow&quot;]):
+        nf, out = run(futr)
+        err = (out.y - out[&quot;TFT-median&quot;]).abs()
+        print(futr, &quot;전체 MAE&quot;, round(err.mean(), 2), &quot;프로모션일 MAE&quot;, round(err[out.promo == 1].mean(), 2))
+        print(nf.models[0].feature_importances()[&quot;Past variable importance over time&quot;].mean())</code></pre>
+<p>neuralforecast 3.4.1과 torch 2.16.0으로 확인했습니다. CPU 2코어에서 두 번 학습하는 데 7분쯤 걸립니다. 이 버전에서는 num_lr_decays를 지정하지 않으면 오류가 납니다.</p>
+</details>
+
+<h2>확인 문제</h2>
+<details><summary>확정된 프로모션 일정과 일별 방문자 수는 각각 어떤 유형의 변수인가?</summary><p>프로모션 일정은 알려진 미래 변수, 방문자 수는 관측된 과거 변수입니다.</p></details>
+<details><summary>TFT가 모든 attention head에서 W_V를 공유하는 이유는?</summary><p>Head별 attention weight를 평균 내도 의미가 유지되게 하기 위해서입니다. 덕분에 행렬 하나로 시점별 중요도를 해석할 수 있습니다.</p></details>
+<details><summary>변수 중요도가 가장 높은 변수를 늘리면 타깃도 늘어난다고 볼 수 있나?</summary><p>볼 수 없습니다. 변수 중요도는 모델이 예측에 많이 활용했다는 정보에 그칩니다. 인과효과를 추정하려면 실험이나 Double ML 같은 인과추론 방법이 필요합니다.</p></details>
+
+<footer><a href="../">전체 목록</a> · <a href="https://github.com/hyejinhahihong/ds-paper-study">GitHub</a></footer>
+</main>
+</body>
+</html>

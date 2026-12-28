@@ -1,0 +1,278 @@
+[
+ {
+  "paper": {
+   "id": "2611.03953",
+   "authors": [
+    {
+     "_id": "6af16e8005af6789c0631fdb",
+     "name": "Sinuo Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fdc",
+     "name": "Jiacheng Lu",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fdd",
+     "user": {
+      "_id": "64ec877bb93654d4ca5c92e9",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64ec877bb93654d4ca5c92e9/Tj6F58adBU7n1uUC8qwQH.jpeg",
+      "isPro": true,
+      "fullname": "Zeyu Zhang",
+      "user": "SteveZeyuZhang",
+      "type": "user",
+      "name": "SteveZeyuZhang"
+     },
+     "name": "Zeyu Zhang",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-11-11T16:45:04.643Z",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fde",
+     "name": "Maojia Song",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fdf",
+     "name": "Rui Sun",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe0",
+     "name": "Beidi Luan",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe1",
+     "name": "Yutong Xie",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe2",
+     "name": "Jing Li",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe3",
+     "name": "Daxin Jiang",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe4",
+     "name": "Qi Wu",
+     "hidden": false
+    },
+    {
+     "_id": "6af16e8005af6789c0631fe5",
+     "name": "Zuo Bai",
+     "hidden": false
+    }
+   ],
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/637087786cd69d9a360bca8f/-reuHtZVgjh4rSJ9vcuKy.gif"
+   ],
+   "publishedAt": "2026-11-02T20:53:15.000Z",
+   "submittedOnDailyAt": "2026-11-09T00:00:00.000Z",
+   "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
+   "submittedOnDailyBy": {
+    "_id": "637087786cd69d9a360bca8f",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/637087786cd69d9a360bca8f/p0YOYftu3CEiRDJebuxIv.jpeg",
+    "isPro": false,
+    "fullname": "Sinuo Wang",
+    "user": "Sinuo",
+    "type": "user",
+    "name": "Sinuo"
+   },
+   "summary": "Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and propose P^2-MOPD, which jointly optimizes the mixing coefficients and the student weights under the same on-policy distillation objective. Unlike task arithmetic, which stays within the span of the frozen student and expert parameters for any choice of merging coefficients, P^2-MOPD keeps the student trainable, so the experts act as parameter priors without confining it to this span. Across four domains at 1.7B and 4B scales, P^2-MOPD achieves faster and more balanced recovery than MOPD from the same initialization, surpassing its final average recovery in half the training steps. At the end of training, our 1.7B model reaches 94.7% average recovery, versus 80.9% for MOPD.",
+   "upvotes": 75,
+   "discussionId": "6af16e8005af6789c0631fe6",
+   "githubRepo": "https://github.com/SinuoWang/P2-MOPD",
+   "githubRepoAddedBy": "user",
+   "ai_summary": "P^2-MOPD jointly optimizes mixing coefficients and student weights under an on-policy distillation objective, enabling faster and more balanced recovery than MOPD by treating experts as parameter priors while keeping the student trainable.",
+   "ai_keywords": [
+    "multi-teacher on-policy distillation",
+    "task arithmetic",
+    "linear parameter combinations",
+    "differentiable model",
+    "P^2-MOPD",
+    "mixing coefficients",
+    "student weights",
+    "on-policy distillation objective",
+    "frozen student and expert parameters",
+    "merging coefficients",
+    "parameter priors",
+    "MOPD",
+    "student-generated trajectories"
+   ],
+   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "githubStars": 19,
+   "organization": {
+    "_id": "66e43eae9d477f566f937935",
+    "name": "stepfun-ai",
+    "fullname": "StepFun",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png"
+   }
+  },
+  "publishedAt": "2026-11-02T15:53:15.000Z",
+  "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
+  "summary": "Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and propose P^2-MOPD, which jointly optimizes the mixing coefficients and the student weights under the same on-policy distillation objective. Unlike task arithmetic, which stays within the span of the frozen student and expert parameters for any choice of merging coefficients, P^2-MOPD keeps the student trainable, so the experts act as parameter priors without confining it to this span. Across four domains at 1.7B and 4B scales, P^2-MOPD achieves faster and more balanced recovery than MOPD from the same initialization, surpassing its final average recovery in half the training steps. At the end of training, our 1.7B model reaches 94.7% average recovery, versus 80.9% for MOPD.",
+  "mediaUrls": [
+   "https://cdn-uploads.huggingface.co/production/uploads/637087786cd69d9a360bca8f/-reuHtZVgjh4rSJ9vcuKy.gif"
+  ],
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.03953.png",
+  "numComments": 10,
+  "submittedBy": {
+   "_id": "637087786cd69d9a360bca8f",
+   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/637087786cd69d9a360bca8f/p0YOYftu3CEiRDJebuxIv.jpeg",
+   "fullname": "Sinuo Wang",
+   "name": "Sinuo",
+   "type": "user",
+   "isPro": false,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 2,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "66e43eae9d477f566f937935",
+   "name": "stepfun-ai",
+   "fullname": "StepFun",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png"
+  },
+  "isAuthorParticipating": true
+ },
+ {
+  "paper": {
+   "id": "2611.08264",
+   "authors": [
+    {
+     "_id": "6af1694005af6789c0631fce",
+     "name": "Hao Yu",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fcf",
+     "name": "Zhenwei Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd0",
+     "name": "Yongzhen Hu",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd1",
+     "name": "Yuning Gong",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd2",
+     "name": "Junta Wu",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd3",
+     "name": "Xiaowei Zhou",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd4",
+     "name": "Hujun Bao",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd5",
+     "name": "Tengfei Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd6",
+     "name": "Chunchao Guo",
+     "hidden": false
+    },
+    {
+     "_id": "6af1694005af6789c0631fd7",
+     "name": "Sida Peng",
+     "hidden": false
+    }
+   ],
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/671dd202402c56aecf40e09e/WyG8rJDMZqu07k4iY-6hH.mp4"
+   ],
+   "publishedAt": "2026-11-05T16:37:29.000Z",
+   "submittedOnDailyAt": "2026-11-09T00:00:00.000Z",
+   "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
+   "submittedOnDailyBy": {
+    "_id": "671dd202402c56aecf40e09e",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/671dd202402c56aecf40e09e/FkuHaxnESgleSMGk9HRWr.png",
+    "isPro": true,
+    "fullname": "hao yu",
+    "user": "ritianyu",
+    "type": "user",
+    "name": "ritianyu"
+   },
+   "summary": "We identify a key limitation of existing feed-forward 3DGS methods: Gaussian attributes are typically predicted in a radial-distance-normalized space that canonicalizes a global radial statistic of the reconstructed geometry, while the spacing between neighboring Gaussian centers can still vary substantially across scene scales and camera configurations. This mismatch induces systematic shifts in Gaussian-scale targets, leading to ambiguous supervision. To address this, we propose SplatAnything with Gaussian Spacing Normalization (GSNorm), which canonicalizes a robust scene-level statistic of Gaussian spacing to provide a more consistent spatial reference for Gaussian prediction. To rigorously assess our method, we further establish a systematic benchmark spanning diverse datasets, input sparsity levels, and challenging extrapolated viewpoints. Extensive experiments demonstrate that SplatAnything achieves state-of-the-art performance, with particularly strong gains under substantial variations in scene scale and viewpoint.",
+   "upvotes": 71,
+   "discussionId": "6af1694105af6789c0631fd8",
+   "projectPage": "https://zju3dv.github.io/SplatAnything/",
+   "githubRepo": "https://github.com/zju3dv/SplatAnything",
+   "githubRepoAddedBy": "user",
+   "ai_summary": "SplatAnything applies Gaussian Spacing Normalization to canonicalize scene-level Gaussian spacing, yielding more consistent supervision and improved feed-forward 3D Gaussian Splatting under varying scene scales and viewpoints.",
+   "ai_keywords": [
+    "feed-forward 3DGS",
+    "3D Gaussian Splatting",
+    "Gaussian attributes",
+    "radial-distance-normalized space",
+    "Gaussian centers",
+    "Gaussian-scale targets",
+    "Gaussian Spacing Normalization",
+    "GSNorm",
+    "scene-level statistic",
+    "Gaussian spacing",
+    "extrapolated viewpoints",
+    "input sparsity levels",
+    "scene scale",
+    "camera configurations"
+   ],
+   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "githubStars": 222,
+   "organization": {
+    "_id": "61bac2af530e5c78d7b99667",
+    "name": "zju",
+    "fullname": "Zhejiang University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5e1058e9fcf41d740b69966d/7G1xjlxwCdMEmKcxNR0n5.png"
+   }
+  },
+  "publishedAt": "2026-11-05T11:37:29.000Z",
+  "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
+  "summary": "We identify a key limitation of existing feed-forward 3DGS methods: Gaussian attributes are typically predicted in a radial-distance-normalized space that canonicalizes a global radial statistic of the reconstructed geometry, while the spacing between neighboring Gaussian centers can still vary substantially across scene scales and camera configurations. This mismatch induces systematic shifts in Gaussian-scale targets, leading to ambiguous supervision. To address this, we propose SplatAnything with Gaussian Spacing Normalization (GSNorm), which canonicalizes a robust scene-level statistic of Gaussian spacing to provide a more consistent spatial reference for Gaussian prediction. To rigorously assess our method, we further establish a systematic benchmark spanning diverse datasets, input sparsity levels, and challenging extrapolated viewpoints. Extensive experiments demonstrate that SplatAnything achieves state-of-the-art performance, with particularly strong gains under substantial variations in scene scale and viewpoint.",
+  "mediaUrls": [
+   "https://cdn-uploads.huggingface.co/production/uploads/671dd202402c56aecf40e09e/WyG8rJDMZqu07k4iY-6hH.mp4"
+  ],
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.08264.png",
+  "numComments": 2,
+  "submittedBy": {
+   "_id": "671dd202402c56aecf40e09e",
+   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/671dd202402c56aecf40e09e/FkuHaxnESgleSMGk9HRWr.png",
+   "fullname": "hao yu",
+   "name": "ritianyu",
+   "type": "user",
+   "isPro": true,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 22,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "61bac2af530e5c78d7b99667",
+   "name": "zju",
+   "fullname": "Zhejiang University",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5e1058e9fcf41d740b69966d/7G1xjlxwCdMEmKcxNR0n5.png"
+  },
+  "isAuthorParticipating": false
+ }
+]

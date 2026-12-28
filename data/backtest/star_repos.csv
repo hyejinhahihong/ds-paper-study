@@ -1,0 +1,11 @@
+repo,source,status,error,stars_in_window,stars_now,created_at,language,topics,description
+jaredpalmer/kev,target,200,,51,,,,,
+microsoft/FreeHand,target,200,,0,,,,,
+google-research/tabfm,target,200,,4,,,,,
+google-research/timesfm,target,200,,101,,,,,
+PriorLabs/TabPFN,target,200,,39,,,,,
+amazon-science/chronos-forecasting,target,200,,13,,,,,
+NVIDIA/structured-data-models,target,200,,8,,,,,
+psorus/Outformer,target,200,,0,,,,,
+facebookresearch/faiss,target,200,,213,,,,,
+interpretml/interpret,target,200,,4,,,,,

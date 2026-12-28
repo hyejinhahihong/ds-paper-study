@@ -1,0 +1,38 @@
+name: daily-collect
+
+# 매일 05:47 KST(20:47 UTC)에 그날의 신호 값을 저장한다.
+# 끄려면 저장소의 Actions 탭 → daily-collect → ... → Disable workflow.
+on:
+  schedule:
+    - cron: "47 20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect/**"
+      - "config/signals.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect/daily.py 2>&1 | tee /tmp/collect.log
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily data/papers data/candidates
+          git commit -m "collect: $(date -u +%F) ($(head -1 /tmp/collect.log | cut -c1-120))" || echo "nothing to commit"
+          git pull --rebase -q origin main && git push origin HEAD:main

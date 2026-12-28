@@ -1,0 +1,11 @@
+# 별 증가량을 매일 확인할 레포 (계보 작품의 공식 저장소). 한 줄에 하나, # 뒤는 메모
+jaredpalmer/kev                    # Kev
+microsoft/FreeHand                 # Freehand
+google-research/tabfm              # TabFM
+google-research/timesfm            # TimesFM, TimesFM-3
+PriorLabs/TabPFN                   # TabPFN-3.5
+amazon-science/chronos-forecasting # Chronos-3
+NVIDIA/structured-data-models      # Kumo Tabular
+psorus/Outformer                   # OutFormer
+facebookresearch/faiss             # e-means가 들어간 라이브러리 (비교용)
+interpretml/interpret              # EBM (비교용)

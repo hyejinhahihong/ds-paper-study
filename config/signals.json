@@ -1,0 +1,10 @@
+{
+  "_comment": "조기 신호 기준값. 과거 재현(2026년 6~11월) 결과로 정한 시작값이다.",
+  "hf_ai_top_n": 5,
+  "hf_ds_min_upvotes": 10,
+  "star_ai_7d": 5000,
+  "star_ds_7d": 500,
+  "orgs": ["google", "deepmind", "openai", "\\bmeta\\b", "facebook", "\\bfair\\b", "microsoft", "anthropic", "nvidia", "amazon", "\\baws\\b", "prior ?labs", "typesafe"],
+  "discover_created_within_days": 60,
+  "discover_min_stars": 500
+}

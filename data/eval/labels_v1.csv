@@ -1,0 +1,31 @@
+no,id,title,stratum,field_by_rule,tracks_by_rule,signals,n_signals,upvotes_at_fetch,relevant,landmark,borderline,reason
+1,2607.07690,Agon: Competitive Cross-Model RL with Implicit Rival Grading of Reasoning,C_ai_non,AI,,,0,5,1,0,0,추론 모델 학습법 제안. 두 모델이 서로의 풀이를 채점하는 강화학습
+2,2610.22174,Mosaic: Multi-Session Agentic Reinforcement Learning,A_ai_hf,AI,,hf_ai,1,59,1,0,0,에이전트 강화학습을 여러 세션에 걸친 궤적으로 확장
+3,2606.18558,MolmoMotion: Forecasting Point Trajectories in 3D with Language Instruction,B_ds_cand,DS,시계열,hf_ds,1,53,0,0,0,3D 점 궤적 예측. 영상·로봇 분야이고 시계열 예측 방법이 아님
+4,2606.07334,How Far Can Chord-Symbol Time-Series Adaptation Carry Genre Identity? Capabilities and Boundaries in Multi-Genre Chord-Symbol Modeling,D_ds_non,DS,시계열,,0,1,0,0,0,음악 코드 진행에 기존 미세조정 기법을 비교 적용한 도메인 보고서
+5,2610.19820,"ActionOPD: Distilling Decisions, Not Tokens",A_ai_hf,AI,,hf_ai,1,55,1,0,0,에이전트 증류를 토큰 대신 행동 단위로 맞추는 방법 제안
+6,2610.18615,VideoJev: System One Model for Video Understanding and Interaction,D_ds_non,DS,Decision model,,0,82,1,0,1,decision model을 영상 이해로 확장하며 점수 헤드를 새로 설계. 도메인 적용으로 볼 여지 있음
+7,gh:elayadesign/ai-design-skills,elayadesign/ai-design-skills,A_ai_star,AI,,star_ai,1,0,0,0,0,스킬 모음 레포. 방법 설명 없음
+8,2609.26550,"JEV-as-a-Judge: Accept When Confident, Escalate When Unsure",A_ai_hf,AI,,hf_ai,1,34,1,0,0,decision model을 평가자로 쓸 때의 정확도와 비용을 LLM 평가자 16종과 비교 검증
+9,2611.15777,SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models,B_ds_cand,DS,Decision model,hf_ds,1,64,1,0,1,System One 모델의 능력 범위와 신뢰도를 재는 벤치마크. 표준 벤치마크가 되면 대표작일 수 있음
+10,gh:unicity-aos/aos-ce,unicity-aos/aos-ce,A_ai_star,AI,,star_ai,1,0,0,0,0,에이전트 운영 도구 공개. 방법 설명 없는 제품 소식
+11,2609.09140,NOAH: Learning the Full Patient Journey. A Longitudinal Multimodal Time-Aware Model for Representation and Forecasting,D_ds_non,DS,시계열,,0,3,0,0,0,의료 기록 도메인 모델. 특정 도메인 적용
+12,2606.02551,AFUN: Towards an Affordance Foundation Model for Functionality Understanding,C_ai_non,AI,,,0,6,0,0,0,로봇 조작용 affordance 모델. 관심 분야 밖
+13,2609.36965,Chinese-Jev: Bringing System One Model to Chinese-Language Tasks,D_ds_non,DS,Decision model,,0,9,0,0,1,Jev를 중국어 과제에 맞춘 적용. 데이터 처리 절차는 새로 제시
+14,2610.04109,SEER: Self-Evolving Event Reasoning and Retrieval for Time Series Forecasting,B_ds_cand,DS,시계열,hf_ds|org,2,19,1,0,0,예측 오차를 되먹여 이벤트 검색을 고치는 시계열 예측 방법 제안
+15,2607.06838,"WildCity: A Real-World City-Scale Testbed for Rendering, Simulation, and Spatial Intelligence",C_ai_non,AI,,,0,12,0,0,0,도시 규모 렌더링 데이터셋. 관심 분야 밖
+16,2611.32100,EEGJev: A System One Decision Model and Benchmark for Multi-Task EEG Question Answering,D_ds_non,DS,Decision model,,0,2,0,0,0,EEG 도메인에 decision model을 적용
+17,2609.01607,"Uncovering Understanding-Generation Synergy in Native Unified Multimodal Models: From Representation, Task to System",C_ai_non,AI,,,0,23,0,0,1,이미지 이해·생성 통합 모델 분석. 영상·이미지 생성 쪽이라 범위 밖으로 판정
+18,2610.25078,"CoEvo-RSI: When Harnesses Evolve, Which Models Should Follow?",A_ai_hf,AI,,hf_ai,1,45,1,0,0,에이전트 harness와 모델을 함께 진화시키는 방법 제안
+19,2606.09323,TRL-Bench: Standardizing Cross-Paradigm Representation-Level Evaluation of Tabular Encoders,B_ds_cand,DS,정형 예측,hf_ds,1,54,1,0,0,정형 데이터 인코더를 표현 수준에서 비교하는 벤치마크. 방법 검증
+20,2609.31669,NanoForecast v0.5: Competitive Time Series Forecasting Through Training Pipeline Optimization,D_ds_non,DS,시계열,,0,2,1,0,0,작은 모델이 학습 절차 수정만으로 TimesFM과 경쟁한다는 반론 성격의 결과
+21,2610.11216,The Lattice of Transition Laws,C_ai_non,AI,,,0,3,1,0,1,diffusion과 autoregression의 디코딩 순서를 하나의 틀로 설명. 언어모델과의 거리가 있음
+22,2610.17309,StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions,B_ds_cand,DS,Decision model,hf_ds|star_ds,2,27,1,1,1,단일 패스와 필요할 때만 추론하는 방식을 묶은 decision model 계열. 새 학습법(RLCD^2) 제안. 신호를 본 뒤 판정해 블라인드가 깨짐
+23,2611.27973,MemOnce: A Scalable Memory Architecture for Large Language Models,A_ai_hf,AI,,hf_ai,1,32,1,0,0,LLM의 장기 문맥 메모리 구조 제안
+24,2610.20597,Co-Evolving Acting and Forecasting for Language Agents,B_ds_cand,DS,시계열,hf_ds,1,10,1,0,0,에이전트 강화학습에 행동 예측 목표를 더하는 방법. 시계열 트랙 분류는 오분류
+25,2610.31162,HiSTEVE 1.0: Harnessing Human-Interface VLA Agents for Open-World Games,A_ai_hf,AI,,hf_ai,1,36,0,0,1,마인크래프트용 VLA 에이전트. 게임·embodied 쪽이라 범위 밖으로 판정
+26,2609.14857,ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement,A_ai_hf,AI,,hf_ai,1,52,1,0,0,에이전트 harness의 자기 개선을 모듈 단위로 나누는 방법 제안
+27,2611.34529,AliceAI-Foundation-80B-A3B-Base,C_ai_non,AI,,,0,14,1,0,0,공개 MoE 언어모델과 학습 절차·ablation을 담은 기술 보고서
+28,2610.07730,SanSi: A Looped Typed Decision Model for System 1.5 Thinking,B_ds_cand,DS,Decision model,hf_ds,1,17,1,0,0,같은 층을 반복 적용한 뒤 판정하는 decision model 구조 제안
+29,2606.23050,Unlimited OCR Works,A_ai_hf,AI,,hf_ai,1,111,0,0,1,OCR 모델. 문서 인식 도메인으로 판정
+30,2609.29792,TimeBraid: Unifying Time Series and Language for Understanding and Forecasting,B_ds_cand,DS,시계열,hf_ds,1,19,1,0,0,시계열 사전학습 모델과 언어모델을 정렬해 묶는 방법 제안

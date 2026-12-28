@@ -3,6 +3,8 @@ name: backtest-collect
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "claude/**"
     paths:
       - "scripts/backtest/params.env"
 

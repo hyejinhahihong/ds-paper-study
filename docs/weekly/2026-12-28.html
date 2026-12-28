@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 12월 28일 호 · DS Paper Study</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div><a href="../">DS Paper Study</a><span>주간 다이제스트</span></div></header>
+<main>
+<h1>2026년 12월 28일 호</h1>
+<p class="meta">11월 30일부터 12월 27일까지 나온 소식에서 골랐습니다 · 시험 발행</p>
+
+<p class="lead">DS 쪽 두 편은 모두 사전학습 모델을 실무에 쓰기 쉽게 만드는 연구입니다. 한쪽은 입력 방식을 문장으로 넓혔고, 다른 쪽은 데이터베이스 안에서 바로 실행하게 했습니다.</p>
+
+<div class="scroll">
+<table>
+<tr><th>영역</th><th>제목</th><th>한 줄 요지</th></tr>
+<tr><td>AI 전반</td><td><a href="#freehand">Freehand</a></td><td>에이전트에 미리 정한 규칙을 줄였더니 최상위 모델의 성능은 오르고 비용은 내렸습니다</td></tr>
+<tr><td>AI 전반</td><td><a href="#nemotron-cascade">Nemotron-Cascade</a></td><td>강화학습을 영역별로 차례차례 진행해 14B 추론 모델을 만들었습니다</td></tr>
+<tr><td>DS 핵심</td><td><a href="#chronos-3">Chronos-3</a></td><td>시계열 예측에 이벤트 정보를 문장으로 넣을 수 있습니다</td></tr>
+<tr><td>DS 핵심</td><td><a href="#bigquery-fm">BigQuery의 TimesFM·TabFM</a></td><td>학습 없이 SQL 한 번으로 시계열과 정형 데이터를 예측합니다</td></tr>
+<tr><td>기반 논문</td><td><a href="#base">TFT</a></td><td>변수를 유형별로 나눠 받는 시계열 모델입니다</td></tr>
+</table>
+</div>
+
+<h2 id="freehand">Freehand</h2>
+<div class="card">
+  <p><span class="tag">AI 전반</span><span class="tag">LLM·에이전트</span></p>
+  <p>에이전트를 감싸는 프로그램(harness)에서 작업 규칙과 전용 도구를 걷어내고, 판단을 모델에 맡긴 연구입니다.</p>
+  <p class="why">뽑힌 이유 · Hugging Face 12월 2일 목록 2위, Microsoft Research</p>
+  <div class="new"><b>새로운 점 · 새 발견</b>미리 정해 둔 작업 규칙이 최상위 모델에서는 점수를 낮추고 비용을 늘린다는 것을 11개 실험 조건에서 보였습니다.</div>
+  <dl>
+    <dt>먼저 알 것</dt>
+    <dd>Harness는 모델에 지시문과 도구를 주고 실행 결과를 되돌려 주는 프로그램입니다. ReAct는 관찰, 추론, 행동을 반복하는 에이전트의 기본 구조입니다.</dd>
+    <dt>문제</dt>
+    <dd>기존 harness는 작업 순서, 도구 종류, 제한 시간, 대화 압축 시점을 미리 정해 둡니다.</dd>
+    <dt>방법</dt>
+    <dd>200단어 정도의 지시문과 bash 도구 하나만 줍니다. 대화 기록은 모델이 직접 고칠 수 있는 파일로 두고, 토큰·비용·경과 시간을 매번 한 줄로 알려 줍니다.</dd>
+    <dt>핵심 결과</dt>
+    <dd>11개 실험 조건 모두에서 점수는 가장 높고 비용은 가장 낮았습니다. 모델 제작사의 harness와 비교하면 평균 5.1%p 높고 비용은 45%쯤 적었습니다. (저자 보고)</dd>
+    <dt>한계</dt>
+    <dd>성능이 낮은 모델에서는 제작사 harness가 5.1~6.7%p 앞섰습니다.</dd>
+    <dt>계보</dt>
+    <dd>ReAct의 반복 구조만 남겼고, Sutton의 'The Bitter Lesson'을 harness에 적용했습니다. 같은 주에 나온 <a href="https://arxiv.org/pdf/2612.05657">HarnessTax</a>도 harness에 따라 비용이 2.1배 차이 나는데 성공률 차이는 통계적으로 확인되지 않았다고 보고했습니다.</dd>
+    <dt>업무 적용성 · 중</dt>
+    <dd>에이전트를 만들 때 규칙을 더하기 전에 최소 구성으로 먼저 재 볼 근거가 됩니다. 예: 도구 10개짜리 에이전트와 bash만 쓰는 에이전트를 같은 과제로 비교. bash 권한이 넓으므로 격리된 환경에서 실행해야 합니다.</dd>
+    <dt>링크</dt>
+    <dd><a href="https://arxiv.org/pdf/2612.02442">논문</a> · <a href="https://github.com/microsoft/FreeHand">코드</a></dd>
+  </dl>
+</div>
+
+<h2 id="nemotron-cascade">Nemotron-Cascade</h2>
+<div class="card">
+  <p><span class="tag">AI 전반</span><span class="tag">LLM·에이전트</span></p>
+  <p>강화학습을 한꺼번에 섞지 않고 영역별로 이어서 진행해, 작은 모델의 추론 성능을 끌어올린 NVIDIA의 연구입니다.</p>
+  <p class="why">뽑힌 이유 · NeurIPS 2026 최우수 논문 (논문 공개는 2025년 12월, 수상은 2026년 12월 8일)</p>
+  <div class="new"><b>새로운 점 · 새 방법</b>수학과 코드에만 쓰던 순차 강화학습을 다섯 영역으로 넓혔습니다. 저자들은 강화학습이 catastrophic forgetting에 강해 이 방식이 가능하다고 설명합니다.</div>
+  <dl>
+    <dt>먼저 알 것</dt>
+    <dd>SFT(supervised fine-tuning)는 정답 예시로 하는 미세조정입니다. RLHF는 사람의 선호를 보상으로 쓰는 강화학습입니다. Catastrophic forgetting은 새 과제를 배우며 이전 능력을 잃는 현상입니다.</dd>
+    <dt>문제</dt>
+    <dd>수학은 규칙으로 바로 채점하지만 코드는 실행해야 채점할 수 있습니다. 답변 길이와 채점 시간이 달라 한 번에 섞어 학습하기 어렵습니다.</dd>
+    <dt>방법</dt>
+    <dd>SFT 뒤에 RLHF, 지시 따르기, 수학, 코드, 소프트웨어 개발 순서로 강화학습을 합니다. RLHF를 먼저 하면 답변의 군더더기가 줄어 다음 단계에서 길이 제한을 지키기 쉽습니다.</dd>
+    <dt>핵심 결과</dt>
+    <dd>LiveCodeBench v6에서 14B 모델이 74.6으로, 671B인 DeepSeek-R1-0528의 73.3을 넘었습니다. (저자 보고)</dd>
+    <dt>한계</dt>
+    <dd>모든 과제에서 앞선 것은 아닙니다. GPQA-Diamond는 69.6 대 81.0, SWE-bench Verified는 43.1 대 57.6으로 뒤졌습니다. RLHF 직후에는 지시 따르기 점수가 크게 떨어져 다음 단계에서 회복시켜야 했습니다.</dd>
+    <dt>계보</dt>
+    <dd>선행 연구는 수학과 코드를 차례로 학습한 AceReason-Nemotron입니다. 학습에는 GRPO를 씁니다.</dd>
+    <dt>업무 적용성 · 하</dt>
+    <dd>직접 재현하려면 대규모 GPU가 필요합니다. 성격이 다른 과제는 섞기보다 순서를 정해 학습해 본다는 발상은 소형 LLM 미세조정에서 시험해 볼 만합니다.</dd>
+    <dt>링크</dt>
+    <dd><a href="https://arxiv.org/pdf/2512.13607">논문</a> · <a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade">프로젝트</a></dd>
+  </dl>
+</div>
+
+<h2 id="chronos-3">Chronos-3</h2>
+<div class="card">
+  <p><span class="tag">DS 핵심</span><span class="tag">시계열</span></p>
+  <p>휴일이나 매장 개점 같은 정보를 문장으로 넣어 예측을 조정할 수 있는 시계열 foundation model입니다.</p>
+  <p class="why">뽑힌 이유 · Amazon Science 공식 발표 (2026년 12월 4일)</p>
+  <div class="new"><b>새로운 점 · 새 방법</b>예측 모델이 이벤트를 설명하는 문장을 입력으로 받아 예측을 조정합니다. 구간의 합계나 최댓값을 바로 예측하는 층도 새로 넣었습니다.</div>
+  <dl>
+    <dt>먼저 알 것</dt>
+    <dd>Foundation model의 zero-shot 예측은 내 데이터로 학습하지 않고 바로 예측하는 방식입니다. 공변량(covariates)은 타깃과 함께 넣는 보조 변수입니다.</dd>
+    <dt>문제</dt>
+    <dd>휴일, 정책 변경, 배포 일정 같은 정보는 사람이 직접 숫자 변수로 바꿔야 넣을 수 있었습니다.</dd>
+    <dt>방법</dt>
+    <dd>LLM이 설명을 정해진 형식의 문장으로 바꾸고, text encoder가 이를 토큰으로 만들어 시계열 토큰 앞에 붙입니다. 급등이나 수준 변화를 넣은 합성 시계열과 그 설명 문장을 짝지어 학습했습니다.</dd>
+    <dt>핵심 결과</dt>
+    <dd>문장 정보를 넣으면 예측 오차가 평균 30%쯤 줄었습니다. LLM이 예측을 직접 고치는 방식보다 12배쯤 빠르고, 예측 1,000건의 비용은 약 27달러로 1,120달러보다 훨씬 적었습니다. (자체 보고)</dd>
+    <dt>한계</dt>
+    <dd>30%는 Amazon이 이번에 만든 벤치마크(fev-text)의 결과입니다. 비교한 LLM은 추론 강도를 낮게 설정했습니다. 문장 효과는 번역을 맡은 LLM의 품질에도 달려 있습니다.</dd>
+    <dt>계보</dt>
+    <dd>Chronos, Chronos-2의 후속입니다. 경쟁 모델인 <a href="https://cloud.google.com/blog/products/data-analytics/bigquery-timesfm-3-0-with-multivariate-time-series-forecasting">TimesFM 3.0</a>도 10월에 같은 세 순위표(fev-bench, GIFT-Eval, TIME)에서 1위라고 발표했습니다. 발표문 본문에서는 두 모델의 직접 비교를 찾지 못했습니다.</dd>
+    <dt>업무 적용성 · 상</dt>
+    <dd>수요 예측에서 행사나 휴일 효과를 빠르게 시험할 수 있습니다. 예: 같은 행사 정보를 0/1 변수로 넣은 예측과 문장으로 넣은 예측을 비교. 가중치는 Apache 2.0으로 공개됐습니다.</dd>
+    <dt>링크</dt>
+    <dd><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">발표문</a> · <a href="https://github.com/amazon-science/chronos-forecasting">코드</a></dd>
+  </dl>
+</div>
+
+<h2 id="bigquery-fm">BigQuery의 TimesFM·TabFM</h2>
+<div class="card">
+  <p><span class="tag">DS 핵심</span><span class="tag">정형 예측</span><span class="tag">시계열</span></p>
+  <p>Google이 시계열 모델 TimesFM과 정형 데이터 모델 TabFM을 BigQuery에 넣으면서 겪은 문제와 해결 방법을 정리한 논문입니다.</p>
+  <p class="why">뽑힌 이유 · Google 연구진 논문 (arXiv 2026년 12월 3일)</p>
+  <div class="new"><b>새로운 점 · 운영 사례</b>새 모델을 제안하지는 않습니다. 학습 데이터 계산과 예측을 두 단계로 나눠, worker마다 같은 계산을 반복하지 않게 한 실행 구조가 새롭습니다.</div>
+  <dl>
+    <dt>먼저 알 것</dt>
+    <dd>In-context learning은 학습 데이터를 입력으로 함께 넣어 바로 예측하는 방식입니다. KV cache는 한 번 계산한 attention의 key와 value를 저장해 다시 쓰는 기법입니다.</dd>
+    <dt>문제</dt>
+    <dd>기존 BigQuery ML은 예측 전에 <code>CREATE MODEL</code>로 학습해야 해서 시간이 걸리고 모델 관리와 쓰기 권한도 필요했습니다.</dd>
+    <dt>방법</dt>
+    <dd>시계열은 <code>AI.FORECAST</code>, 정형 데이터는 <code>AI.PREDICT</code>로 호출합니다. TabFM은 첫 단계의 결과인 KV cache를 모든 worker에 나눠 주고, 예측할 행은 1,280행씩 처리합니다.</dd>
+    <dt>핵심 결과</dt>
+    <dd>TabFM은 worker 64개를 쓰면 773.5초 걸리던 작업이 68.9초로 줄었습니다. 저자들은 TabArena 51개 과제에서 XGBoost와 비슷하거나 더 좋다고 보고했습니다. TimesFM은 시계열 1,000만 개를 1시간 40분쯤에 예측했습니다.</dd>
+    <dt>한계</dt>
+    <dd>CPU에서만 실행됩니다. TabFM에 넣는 데이터는 기본 5만 셀까지이고 설정으로 100만 셀까지 늘릴 수 있어, 큰 테이블은 일부 행만 뽑아 씁니다.</dd>
+    <dt>계보</dt>
+    <dd>TabFM은 PFN과 TabPFN에서 시작한 in-context learning 방식을 잇습니다.</dd>
+    <dt>업무 적용성 · 상</dt>
+    <dd>데이터가 이미 데이터베이스에 있으면 과제 초기에 베이스라인을 빨리 만들 수 있습니다. 예: 표본 수천 행으로 <code>AI.PREDICT</code>를 돌려 기존 LightGBM과 AUROC를 비교. 비용과 데이터 처리 정책은 먼저 확인해야 합니다.</dd>
+    <dt>링크</dt>
+    <dd><a href="https://arxiv.org/html/2612.03125v3">논문</a></dd>
+  </dl>
+</div>
+
+<h2 id="base">이번 주 기반 논문</h2>
+<p><a href="https://arxiv.org/pdf/1912.09363">Temporal Fusion Transformer(TFT)</a>를 권합니다. TFT는 미리 아는 정보를 알려진 미래 변수(known future inputs)로 따로 받는 구조를 제안했습니다. Chronos-3는 같은 정보를 숫자 대신 문장으로도 받습니다. TFT의 입력 유형 구분을 알고 읽으면 무엇이 달라졌는지 잘 보입니다. 학습 노트는 곧 이 사이트에 올립니다.</p>
+
+<h2>복습 질문</h2>
+<details>
+  <summary>EBM의 local explanation과 SHAP value는 무엇이 다른가?</summary>
+  <p>EBM의 local explanation은 모델이 실제로 더한 값입니다. SHAP value는 이미 학습된 모델의 예측을 변수별 기여로 나눠 배분한 값입니다.</p>
+</details>
+
+<p class="note">이번 호는 시험 발행입니다. 후보를 자동 수집이 아닌 검색으로 모아서 빠진 소식이 있을 수 있습니다. Freehand와 Nemotron-Cascade는 본문 앞부분을 읽고 썼으며 부록은 확인하지 않았습니다.</p>
+
+<footer><a href="../">전체 목록</a> · 요약은 원문을 읽고 다시 쓴 것이며, 수치는 원문에 있는 값만 옮깁니다.</footer>
+</main>
+</body>
+</html>

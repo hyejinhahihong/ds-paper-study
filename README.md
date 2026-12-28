@@ -5,10 +5,17 @@ AI·데이터사이언스 분야의 대표 논문을 매주 골라 정리하는 
 | 폴더 | 내용 |
 | --- | --- |
 | `docs/` | GitHub Pages로 공개되는 HTML (주간 다이제스트, 학습 노트) |
-| `config/` | 추적 분야와 대상 레포 설정 |
-| `scripts/backtest/` | 선별 규칙을 과거 데이터로 검증하기 위한 수집 스크립트 |
-| `data/backtest/` | 과거 재현용 수집 결과 (GitHub Actions가 저장) |
-| `.github/workflows/` | 수집 워크플로 |
+| `config/` | 분야 구분, 신호 기준값, 추적 레포 |
+| `scripts/collect/` | 매일 신호 값을 저장하는 수집 스크립트 |
+| `scripts/weekly/` | 주간 후보 정리 |
+| `scripts/backtest/` | 선별 규칙을 과거 데이터로 검증하는 스크립트 |
+| `data/daily/`, `data/papers/`, `data/candidates/` | 매일 수집한 값과 후보 기록 |
+| `data/backtest/`, `data/eval/` | 과거 재현 결과와 판정 30편 |
+| `RUNBOOK.md` | 주간 발행 절차 |
+
+## 매일 수집
+
+`daily-collect` 워크플로가 매일 05:47(KST)에 실행됩니다. Hugging Face 일간 목록의 업보트와 순위, 추적 레포의 별 증가량을 그날 값 그대로 저장하고, 신호가 처음 뜬 항목을 `data/candidates/`에 기록합니다. 기준값은 `config/signals.json`에서 바꿉니다.
 
 ## 과거 재현 수집
 

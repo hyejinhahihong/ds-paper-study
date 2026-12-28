@@ -1,0 +1,42 @@
+name: backtest-collect
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/backtest/**"
+      - "config/backtest_repos.txt"
+      - ".github/workflows/backtest.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-collect
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load params
+        run: grep -v '^#' scripts/backtest/params.env >> "$GITHUB_ENV"
+      - name: Hugging Face daily papers
+        run: python3 scripts/backtest/collect_hf_daily.py --start "$START" --end "$END" 2>&1 | tee data/backtest/hf_log.txt
+      - name: GitHub star history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FLAG=""; [ "$DISCOVER" = "1" ] && FLAG="--discover"
+          python3 scripts/backtest/collect_star_history.py --start "$START" --end "$END" $FLAG \
+            --min-stars "$MIN_STARS" --max-repos "$MAX_REPOS" 2>&1 | tee data/backtest/stars_log.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest
+          git commit -m "backtest: collect ${START}..${END} (discover=${DISCOVER})" || echo "nothing to commit"
+          git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"

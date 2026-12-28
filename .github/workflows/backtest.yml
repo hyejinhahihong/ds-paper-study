@@ -4,9 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "scripts/backtest/**"
-      - "config/backtest_repos.txt"
-      - ".github/workflows/backtest.yml"
+      - "scripts/backtest/params.env"
 
 permissions:
   contents: write

@@ -1,0 +1,14 @@
+{
+  "_comment": "DS 9개 트랙을 제목과 초록의 표현으로 가려내는 시작 규칙. 정규식이며 대소문자를 구분하지 않는다. 어느 트랙에도 걸리지 않으면 'AI 전반'으로 본다.",
+  "tracks": {
+    "정형 예측": ["tabular", "tabpfn", "gradient[- ]boost", "\\bgbdt\\b", "xgboost", "lightgbm", "catboost"],
+    "시계열": ["time[- ]series", "forecasting"],
+    "Decision model": ["decision model", "system[- ]one model", "typed decision", "calibrated decision"],
+    "XAI": ["\\bshap\\b", "shapley", "feature attribution", "generali[sz]ed additive", "explainable boosting", "explainable ai", "\\bxai\\b", "counterfactual explanation"],
+    "인과추론": ["causal inference", "causal effect", "treatment effect", "causal discovery", "double machine learning", "uplift model", "instrumental variable"],
+    "이상탐지": ["anomaly detection", "outlier detection", "fraud detection"],
+    "클러스터링": ["clustering", "k-means"],
+    "불균형 분류": ["class imbalance", "imbalanced (classification|data|learning)", "class-imbalanced"]
+  },
+  "ai_repo_keywords": ["\\bai\\b", "\\bllm", "agent", "\\bgpt", "claude", "language model", "machine learning", "deep learning", "neural", "transformer", "diffusion", "\\brag\\b", "embedding", "inference", "\\bmcp\\b", "prompt", "fine-?tun", "foundation model", "\\bml\\b", "copilot", "codex", "gemini", "openai", "anthropic"]
+}

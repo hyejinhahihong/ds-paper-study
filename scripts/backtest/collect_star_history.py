@@ -85,6 +85,8 @@ def discover(start, end, min_stars, step_days=10):
                 }
             if len(items) < 100:
                 break
+            if page == 10:
+                print("search window truncated at 1000 results:", q)
         d = e + dt.timedelta(days=1)
     return found
 

@@ -1,3 +1,32 @@
-targets=10 total=10 to_fetch=10
-[0/10] core remaining=4998
-done ok=10 of 10 fetched_at=2026-12-28T09:16:54+00:00
+targets=10 total=2362 to_fetch=1500
+[0/1500] core remaining=4988
+[50/1500] core remaining=4930
+[100/1500] core remaining=4877
+[150/1500] core remaining=4822
+[200/1500] core remaining=4765
+[250/1500] core remaining=4712
+[300/1500] core remaining=4658
+[350/1500] core remaining=4607
+[400/1500] core remaining=4554
+[450/1500] core remaining=4502
+[500/1500] core remaining=4448
+[550/1500] core remaining=4393
+[600/1500] core remaining=4341
+[650/1500] core remaining=4289
+[700/1500] core remaining=4235
+[750/1500] core remaining=4183
+[800/1500] core remaining=4131
+[850/1500] core remaining=4075
+[900/1500] core remaining=4024
+[950/1500] core remaining=3969
+[1000/1500] core remaining=3916
+[1050/1500] core remaining=3862
+[1100/1500] core remaining=3808
+[1150/1500] core remaining=3753
+[1200/1500] core remaining=3702
+[1250/1500] core remaining=3651
+[1300/1500] core remaining=3598
+[1350/1500] core remaining=3546
+[1400/1500] core remaining=3494
+[1450/1500] core remaining=3441
+done ok=1500 of 1500 fetched_at=2026-12-28T09:24:12+00:00

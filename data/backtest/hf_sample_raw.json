@@ -1,278 +1,252 @@
 [
  {
   "paper": {
-   "id": "2611.03953",
+   "id": "2605.31264",
    "authors": [
     {
-     "_id": "6af16e8005af6789c0631fdb",
-     "name": "Sinuo Wang",
+     "_id": "6a1cf553808ddbc3c7d434af",
+     "name": "Tianyi Zhou",
      "hidden": false
     },
     {
-     "_id": "6af16e8005af6789c0631fdc",
-     "name": "Jiacheng Lu",
+     "_id": "6a1cf553808ddbc3c7d434b0",
+     "name": "Dongrui Liu",
      "hidden": false
     },
     {
-     "_id": "6af16e8005af6789c0631fdd",
-     "user": {
-      "_id": "64ec877bb93654d4ca5c92e9",
-      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64ec877bb93654d4ca5c92e9/Tj6F58adBU7n1uUC8qwQH.jpeg",
-      "isPro": true,
-      "fullname": "Zeyu Zhang",
-      "user": "SteveZeyuZhang",
-      "type": "user",
-      "name": "SteveZeyuZhang"
-     },
-     "name": "Zeyu Zhang",
-     "status": "claimed_verified",
-     "statusLastChangedAt": "2026-11-11T16:45:04.643Z",
+     "_id": "6a1cf553808ddbc3c7d434b1",
+     "name": "Leitao Yuan",
      "hidden": false
     },
     {
-     "_id": "6af16e8005af6789c0631fde",
-     "name": "Maojia Song",
+     "_id": "6a1cf553808ddbc3c7d434b2",
+     "name": "Jing Shao",
      "hidden": false
     },
     {
-     "_id": "6af16e8005af6789c0631fdf",
-     "name": "Rui Sun",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe0",
-     "name": "Beidi Luan",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe1",
-     "name": "Yutong Xie",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe2",
-     "name": "Jing Li",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe3",
-     "name": "Daxin Jiang",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe4",
-     "name": "Qi Wu",
-     "hidden": false
-    },
-    {
-     "_id": "6af16e8005af6789c0631fe5",
-     "name": "Zuo Bai",
+     "_id": "6a1cf553808ddbc3c7d434b3",
+     "name": "Xia Hu",
      "hidden": false
     }
    ],
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/637087786cd69d9a360bca8f/-reuHtZVgjh4rSJ9vcuKy.gif"
-   ],
-   "publishedAt": "2026-11-02T20:53:15.000Z",
-   "submittedOnDailyAt": "2026-11-09T00:00:00.000Z",
-   "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
+   "publishedAt": "2026-05-29T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-06-01T00:00:00.000Z",
+   "title": "COLLEAGUE.SKILL: Automated AI Skill Generation via Expert Knowledge Distillation",
    "submittedOnDailyBy": {
-    "_id": "637087786cd69d9a360bca8f",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/637087786cd69d9a360bca8f/p0YOYftu3CEiRDJebuxIv.jpeg",
+    "_id": "66e2624a436a1798365e4581",
+    "avatarUrl": "/avatars/66e2624a436a1798365e4581.svg",
     "isPro": false,
-    "fullname": "Sinuo Wang",
-    "user": "Sinuo",
+    "fullname": "Qihan Ren",
+    "user": "jasonrqh",
     "type": "user",
-    "name": "Sinuo"
+    "name": "jasonrqh"
    },
-   "summary": "Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and propose P^2-MOPD, which jointly optimizes the mixing coefficients and the student weights under the same on-policy distillation objective. Unlike task arithmetic, which stays within the span of the frozen student and expert parameters for any choice of merging coefficients, P^2-MOPD keeps the student trainable, so the experts act as parameter priors without confining it to this span. Across four domains at 1.7B and 4B scales, P^2-MOPD achieves faster and more balanced recovery than MOPD from the same initialization, surpassing its final average recovery in half the training steps. At the end of training, our 1.7B model reaches 94.7% average recovery, versus 80.9% for MOPD.",
-   "upvotes": 75,
-   "discussionId": "6af16e8005af6789c0631fe6",
-   "githubRepo": "https://github.com/SinuoWang/P2-MOPD",
+   "summary": "LLM agents are increasingly expected not only to complete isolated tasks, but also to carry bounded representations of human expertise, judgment, and interaction style. Building such person-grounded agents remains difficult because actionable knowledge associated with a person or role is usually embedded in heterogeneous traces rather than written as clean instructions. Existing memory and persona systems capture fragments of this evidence, while skill frameworks provide portable packaging formats; however, there is no end-to-end workflow for distilling these traces into inspectable, correctable, and agent-usable skills. We present an automated trace-to-skill distillation system for generating person-grounded AI skills via expert knowledge distillation. Given materials from a target person or role, COLLEAGUE.SKILL produces a versioned skill package with two coordinated tracks: a capability track for practices, mental models, and decision heuristics, and a bounded behavior track for communication style, interaction rules, and correction history. The package can be inspected, invoked, updated through natural-language feedback, rolled back, installed across agent hosts, and optionally prepared for controlled distribution. We describe the artifact contract, generation workflow, correction lifecycle, deployment surface, and domain presets implemented in the open-source system. At the time of writing, the public repository has approximately 18.5k GitHub stars; the gallery lists 215 skills from 165 contributors and more than 100k cumulative stars across listed skill cards. The system illustrates how person-grounded skills can be represented as portable, correctable packages rather than opaque prompts or hidden memories.",
+   "upvotes": 124,
+   "discussionId": "6a1cf554808ddbc3c7d434b4",
+   "githubRepo": "https://github.com/titanwings/colleague-skill",
    "githubRepoAddedBy": "user",
-   "ai_summary": "P^2-MOPD jointly optimizes mixing coefficients and student weights under an on-policy distillation objective, enabling faster and more balanced recovery than MOPD by treating experts as parameter priors while keeping the student trainable.",
+   "ai_summary": "Person-grounded AI skills are automatically distilled from heterogeneous traces into inspectable, correctable packages that capture both capabilities and behavioral patterns.",
    "ai_keywords": [
-    "multi-teacher on-policy distillation",
-    "task arithmetic",
-    "linear parameter combinations",
-    "differentiable model",
-    "P^2-MOPD",
-    "mixing coefficients",
-    "student weights",
-    "on-policy distillation objective",
-    "frozen student and expert parameters",
-    "merging coefficients",
-    "parameter priors",
-    "MOPD",
-    "student-generated trajectories"
+    "expert knowledge distillation",
+    "person-grounded agents",
+    "trace-to-skill distillation",
+    "capability track",
+    "behavior track",
+    "skill package",
+    "correction lifecycle",
+    "deployment surface",
+    "domain presets"
    ],
-   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-   "githubStars": 19,
+   "ai_summary_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "githubStars": 27481,
    "organization": {
-    "_id": "66e43eae9d477f566f937935",
-    "name": "stepfun-ai",
-    "fullname": "StepFun",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png"
+    "_id": "6747ee5decec679eafb90450",
+    "name": "ShanghaiAiLab",
+    "fullname": "shanghai ailab ",
+    "avatar": "/avatars/orgs/6747ee5decec679eafb90450.svg"
    }
   },
-  "publishedAt": "2026-11-02T15:53:15.000Z",
-  "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
-  "summary": "Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and propose P^2-MOPD, which jointly optimizes the mixing coefficients and the student weights under the same on-policy distillation objective. Unlike task arithmetic, which stays within the span of the frozen student and expert parameters for any choice of merging coefficients, P^2-MOPD keeps the student trainable, so the experts act as parameter priors without confining it to this span. Across four domains at 1.7B and 4B scales, P^2-MOPD achieves faster and more balanced recovery than MOPD from the same initialization, surpassing its final average recovery in half the training steps. At the end of training, our 1.7B model reaches 94.7% average recovery, versus 80.9% for MOPD.",
-  "mediaUrls": [
-   "https://cdn-uploads.huggingface.co/production/uploads/637087786cd69d9a360bca8f/-reuHtZVgjh4rSJ9vcuKy.gif"
-  ],
-  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.03953.png",
-  "numComments": 10,
+  "publishedAt": "2026-05-28T20:00:00.000Z",
+  "title": "COLLEAGUE.SKILL: Automated AI Skill Generation via Expert Knowledge Distillation",
+  "summary": "LLM agents are increasingly expected not only to complete isolated tasks, but also to carry bounded representations of human expertise, judgment, and interaction style. Building such person-grounded agents remains difficult because actionable knowledge associated with a person or role is usually embedded in heterogeneous traces rather than written as clean instructions. Existing memory and persona systems capture fragments of this evidence, while skill frameworks provide portable packaging formats; however, there is no end-to-end workflow for distilling these traces into inspectable, correctable, and agent-usable skills. We present an automated trace-to-skill distillation system for generating person-grounded AI skills via expert knowledge distillation. Given materials from a target person or role, COLLEAGUE.SKILL produces a versioned skill package with two coordinated tracks: a capability track for practices, mental models, and decision heuristics, and a bounded behavior track for communication style, interaction rules, and correction history. The package can be inspected, invoked, updated through natural-language feedback, rolled back, installed across agent hosts, and optionally prepared for controlled distribution. We describe the artifact contract, generation workflow, correction lifecycle, deployment surface, and domain presets implemented in the open-source system. At the time of writing, the public repository has approximately 18.5k GitHub stars; the gallery lists 215 skills from 165 contributors and more than 100k cumulative stars across listed skill cards. The system illustrates how person-grounded skills can be represented as portable, correctable packages rather than opaque prompts or hidden memories.",
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2605.31264.png",
+  "numComments": 3,
   "submittedBy": {
-   "_id": "637087786cd69d9a360bca8f",
-   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/637087786cd69d9a360bca8f/p0YOYftu3CEiRDJebuxIv.jpeg",
-   "fullname": "Sinuo Wang",
-   "name": "Sinuo",
+   "_id": "66e2624a436a1798365e4581",
+   "avatarUrl": "/avatars/66e2624a436a1798365e4581.svg",
+   "fullname": "Qihan Ren",
+   "name": "jasonrqh",
    "type": "user",
    "isPro": false,
    "isHf": false,
    "isHfAdmin": false,
    "isMod": false,
-   "followerCount": 2,
+   "followerCount": 11,
    "isUserFollowing": false
   },
   "organization": {
-   "_id": "66e43eae9d477f566f937935",
-   "name": "stepfun-ai",
-   "fullname": "StepFun",
-   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png"
+   "_id": "6747ee5decec679eafb90450",
+   "name": "ShanghaiAiLab",
+   "fullname": "shanghai ailab ",
+   "avatar": "/avatars/orgs/6747ee5decec679eafb90450.svg"
   },
-  "isAuthorParticipating": true
+  "isAuthorParticipating": false
  },
  {
   "paper": {
-   "id": "2611.08264",
+   "id": "2605.31159",
    "authors": [
     {
-     "_id": "6af1694005af6789c0631fce",
-     "name": "Hao Yu",
+     "_id": "6a1d5ff7808ddbc3c7d4379c",
+     "name": "Daniil Plyusov",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fcf",
-     "name": "Zhenwei Wang",
+     "_id": "6a1d5ff7808ddbc3c7d4379d",
+     "user": {
+      "_id": "62897fce5d9e25c10e4f319d",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62897fce5d9e25c10e4f319d/bMlfAyzkNNZlkQ5mCW6Vc.jpeg",
+      "isPro": false,
+      "fullname": "Alexey Gorbatovski",
+      "user": "Myashka",
+      "type": "user",
+      "name": "Myashka"
+     },
+     "name": "Alexey Gorbatovski",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-06-01T10:55:10.922Z",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fd0",
-     "name": "Yongzhen Hu",
+     "_id": "6a1d5ff7808ddbc3c7d4379e",
+     "user": {
+      "_id": "636e71b2b0ebc04888157b71",
+      "avatarUrl": "/avatars/636e71b2b0ebc04888157b71.svg",
+      "isPro": false,
+      "fullname": "Alexey Malakhov",
+      "user": "ZeL1k7",
+      "type": "user",
+      "name": "ZeL1k7"
+     },
+     "name": "Alexey Malakhov",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-06-01T10:55:06.838Z",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fd1",
-     "name": "Yuning Gong",
+     "_id": "6a1d5ff7808ddbc3c7d4379f",
+     "user": {
+      "_id": "60b364e7f88532cd79eaff7b",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/1654185363389-60b364e7f88532cd79eaff7b.jpeg",
+      "isPro": false,
+      "fullname": "Nikita Balagansky",
+      "user": "elephantmipt",
+      "type": "user",
+      "name": "elephantmipt"
+     },
+     "name": "Nikita Balagansky",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-06-01T10:55:04.373Z",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fd2",
-     "name": "Junta Wu",
+     "_id": "6a1d5ff7808ddbc3c7d437a0",
+     "user": {
+      "_id": "637dd11dcbad6e62a5e39743",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/637dd11dcbad6e62a5e39743/DG3rM8cy8inqbCoG4qizO.jpeg",
+      "isPro": false,
+      "fullname": "Boris Shaposhnikov",
+      "user": "borisshapa",
+      "type": "user",
+      "name": "borisshapa"
+     },
+     "name": "Boris Shaposhnikov",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-06-09T12:47:09.957Z",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fd3",
-     "name": "Xiaowei Zhou",
+     "_id": "6a1d5ff7808ddbc3c7d437a1",
+     "name": "Daria Korotyshova",
      "hidden": false
     },
     {
-     "_id": "6af1694005af6789c0631fd4",
-     "name": "Hujun Bao",
-     "hidden": false
-    },
-    {
-     "_id": "6af1694005af6789c0631fd5",
-     "name": "Tengfei Wang",
-     "hidden": false
-    },
-    {
-     "_id": "6af1694005af6789c0631fd6",
-     "name": "Chunchao Guo",
-     "hidden": false
-    },
-    {
-     "_id": "6af1694005af6789c0631fd7",
-     "name": "Sida Peng",
+     "_id": "6a1d5ff7808ddbc3c7d437a2",
+     "user": {
+      "_id": "62a9c8edc19f92ae443ab37f",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62a9c8edc19f92ae443ab37f/DkqRhYAiNmXS96XgzlAp2.jpeg",
+      "isPro": false,
+      "fullname": "Daniil Gavrilov",
+      "user": "kefirski",
+      "type": "user",
+      "name": "kefirski"
+     },
+     "name": "Daniil Gavrilov",
+     "status": "claimed_verified",
+     "statusLastChangedAt": "2026-06-01T10:55:02.111Z",
      "hidden": false
     }
    ],
-   "mediaUrls": [
-    "https://cdn-uploads.huggingface.co/production/uploads/671dd202402c56aecf40e09e/WyG8rJDMZqu07k4iY-6hH.mp4"
-   ],
-   "publishedAt": "2026-11-05T16:37:29.000Z",
-   "submittedOnDailyAt": "2026-11-09T00:00:00.000Z",
-   "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
+   "publishedAt": "2026-05-29T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-06-01T00:00:00.000Z",
+   "title": "Trust-Region Behavior Blending for On-Policy Distillation",
    "submittedOnDailyBy": {
-    "_id": "671dd202402c56aecf40e09e",
-    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/671dd202402c56aecf40e09e/FkuHaxnESgleSMGk9HRWr.png",
-    "isPro": true,
-    "fullname": "hao yu",
-    "user": "ritianyu",
+    "_id": "62897fce5d9e25c10e4f319d",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62897fce5d9e25c10e4f319d/bMlfAyzkNNZlkQ5mCW6Vc.jpeg",
+    "isPro": false,
+    "fullname": "Alexey Gorbatovski",
+    "user": "Myashka",
     "type": "user",
-    "name": "ritianyu"
+    "name": "Myashka"
    },
-   "summary": "We identify a key limitation of existing feed-forward 3DGS methods: Gaussian attributes are typically predicted in a radial-distance-normalized space that canonicalizes a global radial statistic of the reconstructed geometry, while the spacing between neighboring Gaussian centers can still vary substantially across scene scales and camera configurations. This mismatch induces systematic shifts in Gaussian-scale targets, leading to ambiguous supervision. To address this, we propose SplatAnything with Gaussian Spacing Normalization (GSNorm), which canonicalizes a robust scene-level statistic of Gaussian spacing to provide a more consistent spatial reference for Gaussian prediction. To rigorously assess our method, we further establish a systematic benchmark spanning diverse datasets, input sparsity levels, and challenging extrapolated viewpoints. Extensive experiments demonstrate that SplatAnything achieves state-of-the-art performance, with particularly strong gains under substantial variations in scene scale and viewpoint.",
-   "upvotes": 71,
-   "discussionId": "6af1694105af6789c0631fd8",
-   "projectPage": "https://zju3dv.github.io/SplatAnything/",
-   "githubRepo": "https://github.com/zju3dv/SplatAnything",
-   "githubRepoAddedBy": "user",
-   "ai_summary": "SplatAnything applies Gaussian Spacing Normalization to canonicalize scene-level Gaussian spacing, yielding more consistent supervision and improved feed-forward 3D Gaussian Splatting under varying scene scales and viewpoints.",
+   "summary": "On-policy distillation (OPD) trains a student on prefixes sampled from its own policy while matching a stronger teacher. This addresses the prefix mismatch of offline distillation, but early student rollouts can still be poor, placing teacher supervision on weak or low-quality prefixes. We propose Trust-Region behavior Blending (TRB), a warmup method that replaces the early rollout policy with the closest-to-teacher behavior policy inside a student-centered KL trust region, while keeping the per-prefix reverse-KL OPD loss unchanged. The KL budget is annealed to zero, so training returns to pure student rollouts after warmup. Across two math-reasoning distillation settings, TRB attains the strongest average among the compared methods.",
+   "upvotes": 63,
+   "discussionId": "6a1d5ff7808ddbc3c7d437a3",
+   "ai_summary": "Trust-Region behavior Blending improves on-policy distillation by replacing early poor-quality student rollouts with teacher-like behavior within a KL trust region during warmup.",
    "ai_keywords": [
-    "feed-forward 3DGS",
-    "3D Gaussian Splatting",
-    "Gaussian attributes",
-    "radial-distance-normalized space",
-    "Gaussian centers",
-    "Gaussian-scale targets",
-    "Gaussian Spacing Normalization",
-    "GSNorm",
-    "scene-level statistic",
-    "Gaussian spacing",
-    "extrapolated viewpoints",
-    "input sparsity levels",
-    "scene scale",
-    "camera configurations"
+    "on-policy distillation",
+    "student policy",
+    "teacher policy",
+    "prefix mismatch",
+    "offline distillation",
+    "behavior blending",
+    "KL trust region",
+    "reverse-KL loss",
+    "annealing"
    ],
-   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
-   "githubStars": 222,
+   "ai_summary_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
    "organization": {
-    "_id": "61bac2af530e5c78d7b99667",
-    "name": "zju",
-    "fullname": "Zhejiang University",
-    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5e1058e9fcf41d740b69966d/7G1xjlxwCdMEmKcxNR0n5.png"
+    "_id": "675861e944dbb69c2673c71c",
+    "name": "t-tech",
+    "fullname": "T-Tech",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/674ea07d320a043daeb2d98b/IwSCMolFY4Otk7sFXzWhi.jpeg"
    }
   },
-  "publishedAt": "2026-11-05T11:37:29.000Z",
-  "title": "SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes",
-  "summary": "We identify a key limitation of existing feed-forward 3DGS methods: Gaussian attributes are typically predicted in a radial-distance-normalized space that canonicalizes a global radial statistic of the reconstructed geometry, while the spacing between neighboring Gaussian centers can still vary substantially across scene scales and camera configurations. This mismatch induces systematic shifts in Gaussian-scale targets, leading to ambiguous supervision. To address this, we propose SplatAnything with Gaussian Spacing Normalization (GSNorm), which canonicalizes a robust scene-level statistic of Gaussian spacing to provide a more consistent spatial reference for Gaussian prediction. To rigorously assess our method, we further establish a systematic benchmark spanning diverse datasets, input sparsity levels, and challenging extrapolated viewpoints. Extensive experiments demonstrate that SplatAnything achieves state-of-the-art performance, with particularly strong gains under substantial variations in scene scale and viewpoint.",
-  "mediaUrls": [
-   "https://cdn-uploads.huggingface.co/production/uploads/671dd202402c56aecf40e09e/WyG8rJDMZqu07k4iY-6hH.mp4"
-  ],
-  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.08264.png",
-  "numComments": 2,
+  "publishedAt": "2026-05-28T20:00:00.000Z",
+  "title": "Trust-Region Behavior Blending for On-Policy Distillation",
+  "summary": "On-policy distillation (OPD) trains a student on prefixes sampled from its own policy while matching a stronger teacher. This addresses the prefix mismatch of offline distillation, but early student rollouts can still be poor, placing teacher supervision on weak or low-quality prefixes. We propose Trust-Region behavior Blending (TRB), a warmup method that replaces the early rollout policy with the closest-to-teacher behavior policy inside a student-centered KL trust region, while keeping the per-prefix reverse-KL OPD loss unchanged. The KL budget is annealed to zero, so training returns to pure student rollouts after warmup. Across two math-reasoning distillation settings, TRB attains the strongest average among the compared methods.",
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2605.31159.png",
+  "numComments": 4,
   "submittedBy": {
-   "_id": "671dd202402c56aecf40e09e",
-   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/671dd202402c56aecf40e09e/FkuHaxnESgleSMGk9HRWr.png",
-   "fullname": "hao yu",
-   "name": "ritianyu",
+   "_id": "62897fce5d9e25c10e4f319d",
+   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/62897fce5d9e25c10e4f319d/bMlfAyzkNNZlkQ5mCW6Vc.jpeg",
+   "fullname": "Alexey Gorbatovski",
+   "name": "Myashka",
    "type": "user",
-   "isPro": true,
+   "isPro": false,
    "isHf": false,
    "isHfAdmin": false,
    "isMod": false,
-   "followerCount": 22,
+   "followerCount": 10,
    "isUserFollowing": false
   },
   "organization": {
-   "_id": "61bac2af530e5c78d7b99667",
-   "name": "zju",
-   "fullname": "Zhejiang University",
-   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5e1058e9fcf41d740b69966d/7G1xjlxwCdMEmKcxNR0n5.png"
+   "_id": "675861e944dbb69c2673c71c",
+   "name": "t-tech",
+   "fullname": "T-Tech",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/674ea07d320a043daeb2d98b/IwSCMolFY4Otk7sFXzWhi.jpeg"
   },
-  "isAuthorParticipating": false
+  "isAuthorParticipating": true
  }
 ]
